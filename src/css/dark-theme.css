@@ -1,0 +1,270 @@
+/* Aplicado quando body tem a classe 'dark-theme' */
+body.dark-theme {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+}
+
+/* Sidebar */
+body.dark-theme .sidebar {
+    background: linear-gradient(180deg, #0f3460 0%, #16213e 100%) !important;
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-theme .logo h2 {
+    color: #a370f0;
+}
+
+body.dark-theme .menu-item {
+    color: #e0e0e0 !important;
+}
+
+body.dark-theme .menu-item:hover {
+    background: #1a1a2e !important;
+    color: #a370f0;
+}
+
+body.dark-theme .menu-item.active {
+    background: linear-gradient(90deg, #a370f0 0%, #764ba2 100%);
+    color: white;
+}
+
+body.dark-theme .menu-item.logout {
+    color: #ff6b6b;
+}
+
+body.dark-theme .menu-item.logout:hover {
+    background: #2d1f1f;
+}
+
+/* Header */
+body.dark-theme .header {
+    background: #16213e;
+    color: #e0e0e0;
+}
+
+body.dark-theme .header h1 {
+    color: #e0e0e0;
+}
+
+body.dark-theme .header h1 span {
+    color: #a370f0;
+}
+
+/* Cards */
+body.dark-theme .settings-card,
+body.dark-theme .card,
+body.dark-theme .section-card,
+body.dark-theme .profile-card,
+body.dark-theme .add-task-card,
+body.dark-theme .tasks-container {
+    background: #16213e !important;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-theme .settings-card h2,
+body.dark-theme .card h2,
+body.dark-theme .section-card h2 {
+    color: #e0e0e0;
+    border-bottom-color: #1a1a2e;
+}
+
+/* Text Colors */
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme .setting-info label,
+body.dark-theme .activity-title,
+body.dark-theme .task-text {
+    color: #e0e0e0 !important;
+}
+
+body.dark-theme p,
+body.dark-theme .setting-info p {
+    color: #a0a0a0 !important;
+}
+
+body.dark-theme .card-value,
+body.dark-theme .stat-value {
+    color: #ffffff;
+}
+
+/* Inputs */
+body.dark-theme .text-input,
+body.dark-theme .select-input,
+body.dark-theme .task-input,
+body.dark-theme .task-priority,
+body.dark-theme .info-item input,
+body.dark-theme .bio-content textarea {
+    background: #0f3460 !important;
+    border-color: #1a1a2e !important;
+    color: #e0e0e0 !important;
+}
+
+body.dark-theme .text-input:focus,
+body.dark-theme .select-input:focus,
+body.dark-theme .task-input:focus,
+body.dark-theme .task-priority:focus,
+body.dark-theme .info-item input:focus,
+body.dark-theme .bio-content textarea:focus {
+    background: #16213e;
+    border-color: #a370f0;
+}
+
+body.dark-theme .info-item input:disabled,
+body.dark-theme .bio-content textarea:disabled {
+    background: #0a1929;
+    color: #808080;
+}
+
+/* Buttons */
+body.dark-theme .btn-secondary {
+    background: #0f3460;
+    color: #e0e0e0;
+    border-color: #1a1a2e;
+}
+
+body.dark-theme .btn-secondary:hover {
+    background: #1a1a2e;
+    border-color: #a370f0;
+}
+
+/* Settings Tabs */
+body.dark-theme .settings-tab,
+body.dark-theme .filter-tab {
+    background: #16213e !important;
+    border-color: #1a1a2e;
+    color: #e0e0e0 !important;
+}
+
+body.dark-theme .settings-tab:hover,
+body.dark-theme .filter-tab:hover {
+    border-color: #a370f0;
+    color: #a370f0;
+}
+
+body.dark-theme .settings-tab.active,
+body.dark-theme .filter-tab.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+/* Setting Items */
+body.dark-theme .setting-item {
+    border-bottom-color: #1a1a2e;
+}
+
+/* Tasks */
+body.dark-theme .task-item {
+    background: #0f3460 !important;
+}
+
+body.dark-theme .task-item:hover {
+    background: #1a1a2e;
+}
+
+body.dark-theme .task-item.completed {
+    background: #0a1929;
+}
+
+body.dark-theme .task-item.completed .task-text {
+    color: #666;
+}
+
+/* Activity Items */
+body.dark-theme .activity-item,
+body.dark-theme .notification-item {
+    background: #0f3460 !important;
+}
+
+body.dark-theme .activity-item:hover,
+body.dark-theme .notification-item:hover {
+    background: #1a1a2e;
+}
+
+body.dark-theme .activity-icon {
+    background: #16213e;
+}
+
+/* Profile */
+body.dark-theme .profile-info {
+    background: linear-gradient(180deg, 
+        rgba(22, 33, 62, 0) 0%,
+        rgba(22, 33, 62, 0.5) 20%,
+        rgba(22, 33, 62, 0.9) 50%,
+        #16213e 100%
+    );
+}
+
+body.dark-theme .profile-details h1 {
+    color: #e0e0e0;
+}
+
+body.dark-theme .profile-email {
+    color: #a0a0a0;
+}
+
+body.dark-theme .profile-joined {
+    color: #808080;
+}
+
+/* Stats */
+body.dark-theme .stat-badge,
+body.dark-theme .stat-card {
+    background: #16213e;
+    border-color: #1a1a2e;
+}
+
+body.dark-theme .stat-badge p {
+    color: #a0a0a0;
+}
+
+/* Empty State */
+body.dark-theme .empty-state h3 {
+    color: #e0e0e0;
+}
+
+body.dark-theme .empty-state p {
+    color: #a0a0a0;
+}
+
+/* Danger Zone */
+body.dark-theme .danger-zone {
+    background: #2d1f1f;
+    border-color: #4a2020;
+}
+
+body.dark-theme .danger-zone h2 {
+    color: #ff6b6b;
+}
+
+/* About Info */
+body.dark-theme .about-info {
+    background: #0f3460;
+}
+
+body.dark-theme .about-info p {
+    color: #a0a0a0;
+}
+
+/* Header Stats */
+body.dark-theme .header-stats .stat-badge {
+    background: #16213e;
+    border-color: #1a1a2e;
+}
+
+/* Card Actions */
+body.dark-theme .setting-actions,
+body.dark-theme .card-actions,
+body.dark-theme .bio-actions {
+    border-top-color: #1a1a2e;
+}
+
+/* Skills Tags */
+body.dark-theme .skill-tag {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Info Item Labels */
+body.dark-theme .info-item label {
+    color: #a0a0a0;
+}

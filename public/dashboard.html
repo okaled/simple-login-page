@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../src/css/dashboard.css">
+    <link rel="stylesheet" href="../src/css/dark-theme.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem("theme-select") || "light";
+            if (savedTheme === "dark" || (savedTheme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                document.documentElement.classList.add("dark-theme");
+                document.body.classList.add("dark-theme");
+            }
+        })();
+    </script>
+    <script src="../src/js/dashboard.js" defer></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="../src/images/logo.png" alt="Logo" class="logo-img">
+            <h2></h2>
+        </div>
+        <nav class="menu">
+            <a href="#" class="menu-item active">
+                <span class="icon">📊</span>
+                <span>Início</span>
+            </a>
+            <a href="profile.html" class="menu-item">
+                <span class="icon">👤</span>
+                <span>Perfil</span>
+            </a>
+            <a href="tasks.html" class="menu-item">
+                <span class="icon">📋</span>
+                <span>Tarefas</span>
+            </a>
+            <a href="settings.html" class="menu-item">
+                <span class="icon">⚙️</span>
+                <span>Configurações</span>
+            </a>
+            <a href="#" class="menu-item logout">
+                <span class="icon">🚪</span>
+                <span>Sair</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1>Bem-vindo, <span id="username">Usuário</span>!</h1>
+            <div class="user-info">
+                <img src="../src/images/user.png" alt="User" class="user-avatar">
+            </div>
+        </header>
+
+        <!-- Cards Container -->
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <div class="card-content">
+                    <h3>Vendas</h3>
+                    <p class="card-value">R$ 12.450</p>
+                    <p class="card-description">+15% este mês</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <div class="card-content">
+                    <h3>Usuários</h3>
+                    <p class="card-value">1.234</p>
+                    <p class="card-description">+8% este mês</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📦</div>
+                <div class="card-content">
+                    <h3>Produtos</h3>
+                    <p class="card-value">456</p>
+                    <p class="card-description">+3 novos</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <div class="card-content">
+                    <h3>Receita</h3>
+                    <p class="card-value">R$ 45.670</p>
+                    <p class="card-description">+22% este mês</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Section -->
+        <div class="activity-section">
+            <div class="section-card">
+                <h2>Atividades Recentes</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">✅</div>
+                        <div class="activity-details">
+                            <p class="activity-title">Nova venda realizada</p>
+                            <p class="activity-time">Há 5 minutos</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">👤</div>
+                        <div class="activity-details">
+                            <p class="activity-title">Novo usuário cadastrado</p>
+                            <p class="activity-time">Há 12 minutos</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">📦</div>
+                        <div class="activity-details">
+                            <p class="activity-title">Produto atualizado</p>
+                            <p class="activity-time">Há 1 hora</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">💬</div>
+                        <div class="activity-details">
+                            <p class="activity-title">Nova mensagem recebida</p>
+                            <p class="activity-time">Há 2 horas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2>Notificações</h2>
+                <div class="notifications-list">
+                    <div class="notification-item">
+                        <span class="notification-badge">3</span>
+                        <p>Novas mensagens</p>
+                    </div>
+                    <div class="notification-item">
+                        <span class="notification-badge">5</span>
+                        <p>Tarefas pendentes</p>
+                    </div>
+                    <div class="notification-item">
+                        <span class="notification-badge">1</span>
+                        <p>Atualização disponível</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Dashboard</title>
+    <link rel="stylesheet" href="../src/css/dashboard.css">
+    <link rel="stylesheet" href="../src/css/settings.css">
+    <link rel="stylesheet" href="../src/css/dark-theme.css" id="dark-theme-css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem("theme-select") || "light";
+            if (savedTheme === "dark" || (savedTheme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                document.body.classList.add("dark-theme");
+            }
+        })();
+    </script>
+    <script src="../src/js/dashboard.js" defer></script>
+    <script src="../src/js/settings.js" defer></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="../src/images/logo.png" alt="Logo" class="logo-img">
+            <h2></h2>
+        </div>
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item">
+                <span class="icon">📊</span>
+                <span>Início</span>
+            </a>
+            <a href="profile.html" class="menu-item">
+                <span class="icon">👤</span>
+                <span>Perfil</span>
+            </a>
+            <a href="tasks.html" class="menu-item">
+                <span class="icon">📋</span>
+                <span>Tarefas</span>
+            </a>
+            <a href="settings.html" class="menu-item active">
+                <span class="icon">⚙️</span>
+                <span>Configurações</span>
+            </a>
+            <a href="#" class="menu-item logout">
+                <span class="icon">🚪</span>
+                <span>Sair</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1>Configurações</h1>
+        </header>
+
+        <!-- Settings Navigation -->
+        <div class="settings-nav">
+            <button class="settings-tab active" data-tab="geral">
+                <span class="tab-icon">🎨</span>
+                Geral
+            </button>
+            <button class="settings-tab" data-tab="conta">
+                <span class="tab-icon">👤</span>
+                Conta
+            </button>
+            <button class="settings-tab" data-tab="notificacoes">
+                <span class="tab-icon">🔔</span>
+                Notificações
+            </button>
+            <button class="settings-tab" data-tab="privacidade">
+                <span class="tab-icon">🔒</span>
+                Privacidade
+            </button>
+            <button class="settings-tab" data-tab="avancado">
+                <span class="tab-icon">🔧</span>
+                Avançado
+            </button>
+        </div>
+
+        <!-- Settings Content -->
+        <div class="settings-content">
+            
+            <!-- Geral Tab -->
+            <div class="settings-panel active" id="geral">
+                <div class="settings-card">
+                    <h2>Aparência</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Tema</label>
+                            <p>Escolha entre tema claro ou escuro</p>
+                        </div>
+                        <div class="setting-control">
+                            <select id="theme-select" class="select-input">
+                                <option value="light">Claro</option>
+                                <option value="dark">Escuro</option>
+                                <option value="auto">Automático</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Idioma</label>
+                            <p>Selecione o idioma da interface</p>
+                        </div>
+                        <div class="setting-control">
+                            <select id="language-select" class="select-input">
+                                <option value="pt-br">Português (BR)</option>
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Animações</label>
+                            <p>Ativar ou desativar animações da interface</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="animations-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Layout</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Sidebar compacta</label>
+                            <p>Reduzir largura da barra lateral</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="compact-sidebar">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Tamanho da fonte</label>
+                            <p>Ajuste o tamanho do texto</p>
+                        </div>
+                        <div class="setting-control">
+                            <select id="font-size-select" class="select-input">
+                                <option value="small">Pequeno</option>
+                                <option value="medium" selected>Médio</option>
+                                <option value="large">Grande</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conta Tab -->
+            <div class="settings-panel" id="conta">
+                <div class="settings-card">
+                    <h2>Informações da Conta</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Nome de usuário</label>
+                            <p>Seu nome de usuário atual</p>
+                        </div>
+                        <div class="setting-control">
+                            <input type="text" id="username-input" class="text-input" placeholder="Digite seu nome">
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Email</label>
+                            <p>Endereço de email da conta</p>
+                        </div>
+                        <div class="setting-control">
+                            <input type="email" id="email-input" class="text-input" placeholder="seu@email.com">
+                        </div>
+                    </div>
+
+                    <div class="setting-actions">
+                        <button class="btn-primary" id="save-account">Salvar Alterações</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Segurança</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Alterar senha</label>
+                            <p>Atualize sua senha de acesso</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn-secondary">Alterar Senha</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Autenticação em duas etapas</label>
+                            <p>Adicione uma camada extra de segurança</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="two-factor">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notificações Tab -->
+            <div class="settings-panel" id="notificacoes">
+                <div class="settings-card">
+                    <h2>Notificações Push</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Ativar notificações</label>
+                            <p>Receber notificações no navegador</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="push-notifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Notificações de tarefas</label>
+                            <p>Alertas sobre tarefas pendentes</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="task-notifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Notificações de mensagens</label>
+                            <p>Alertas de novas mensagens</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="message-notifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Email</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Newsletter semanal</label>
+                            <p>Resumo das atividades da semana</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="newsletter">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Atualizações do produto</label>
+                            <p>Novidades e melhorias</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="product-updates" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacidade Tab -->
+            <div class="settings-panel" id="privacidade">
+                <div class="settings-card">
+                    <h2>Privacidade da Conta</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Perfil público</label>
+                            <p>Permitir que outros vejam seu perfil</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="public-profile">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Mostrar status online</label>
+                            <p>Exibir quando você está ativo</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="online-status" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Estatísticas de atividade</label>
+                            <p>Compartilhar suas estatísticas</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="activity-stats">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card danger-zone">
+                    <h2>Zona de Perigo</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Limpar todos os dados</label>
+                            <p>Apagar todas as suas informações locais</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn-danger" id="clear-data">Limpar Dados</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Excluir conta</label>
+                            <p>Permanentemente remover sua conta</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn-danger" id="delete-account">Excluir Conta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avançado Tab -->
+            <div class="settings-panel" id="avancado">
+                <div class="settings-card">
+                    <h2>Dados e Armazenamento</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Armazenamento usado</label>
+                            <p id="storage-info">Calculando...</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn-secondary" id="view-storage">Ver Detalhes</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Exportar dados</label>
+                            <p>Baixar uma cópia dos seus dados</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn-secondary" id="export-data">Exportar</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Importar dados</label>
+                            <p>Restaurar dados de um backup</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn-secondary" id="import-data">Importar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Desenvolvedor</h2>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Modo desenvolvedor</label>
+                            <p>Ativar recursos avançados</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="dev-mode">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Console de debug</label>
+                            <p>Mostrar informações de debug</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle">
+                                <input type="checkbox" id="debug-console">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Sobre</h2>
+                    <div class="about-info">
+                        <p><strong>Versão:</strong> 1.0.0</p>
+                        <p><strong>Última atualização:</strong> 06 Nov 2025</p>
+                        <p><strong>Desenvolvido por:</strong> Kauan Kaled</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

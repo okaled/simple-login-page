@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Dashboard</title>
+    <link rel="stylesheet" href="../src/css/dashboard.css">
+    <link rel="stylesheet" href="../src/css/profile.css">
+    <link rel="stylesheet" href="../src/css/dark-theme.css" id="dark-theme-css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem("theme-select") || "light";
+            if (savedTheme === "dark" || (savedTheme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                document.body.classList.add("dark-theme");
+            }
+        })();
+    </script>
+    <script src="../src/js/dashboard.js" defer></script>
+    <script src="../src/js/profile.js" defer></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="../src/images/logo.png" alt="Logo" class="logo-img">
+            <h2></h2>
+        </div>
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item">
+                <span class="icon">📊</span>
+                <span>Início</span>
+            </a>
+            <a href="profile.html" class="menu-item active">
+                <span class="icon">👤</span>
+                <span>Perfil</span>
+            </a>
+            <a href="tasks.html" class="menu-item">
+                <span class="icon">📋</span>
+                <span>Tarefas</span>
+            </a>
+            <a href="settings.html" class="menu-item">
+                <span class="icon">⚙️</span>
+                <span>Configurações</span>
+            </a>
+            <a href="#" class="menu-item logout">
+                <span class="icon">🚪</span>
+                <span>Sair</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Profile Header with Gradient -->
+        <div class="profile-header">
+            <div class="profile-cover"></div>
+            <div class="profile-info">
+                <div class="profile-avatar-container">
+                    <img src="../src/images/user.png" alt="User Avatar" class="profile-avatar">
+                    <button class="edit-avatar-btn">📷</button>
+                </div>
+                <div class="profile-details">
+                    <h1 id="profile-username">Usuário</h1>
+                    <p class="profile-email">usuario@email.com</p>
+                    <p class="profile-joined">Membro desde Nov 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <!-- Personal Information Card -->
+            <div class="profile-card">
+                <div class="card-header">
+                    <h2>Informações Pessoais</h2>
+                    <button class="edit-btn">✏️ Editar</button>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Nome Completo</label>
+                        <input type="text" id="fullname" value="Nome do Usuário" disabled>
+                    </div>
+                    <div class="info-item">
+                        <label>Email</label>
+                        <input type="email" id="email" value="usuario@email.com" disabled>
+                    </div>
+                    <div class="info-item">
+                        <label>Telefone</label>
+                        <input type="tel" id="phone" value="(11) 98765-4321" disabled>
+                    </div>
+                    <div class="info-item">
+                        <label>Cargo</label>
+                        <input type="text" id="position" value="Desenvolvedor" disabled>
+                    </div>
+                    <div class="info-item">
+                        <label>Departamento</label>
+                        <input type="text" id="department" value="Tecnologia" disabled>
+                    </div>
+                    <div class="info-item">
+                        <label>Localização</label>
+                        <input type="text" id="location" value="São Paulo, BR" disabled>
+                    </div>
+                </div>
+                <div class="card-actions" style="display: none;">
+                    <button class="btn-cancel">Cancelar</button>
+                    <button class="btn-save">Salvar Alterações</button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3>Projetos</h3>
+                        <p class="stat-value">24</p>
+                        <p class="stat-description">Ativos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>Tarefas</h3>
+                        <p class="stat-value">156</p>
+                        <p class="stat-description">Completadas</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <h3>Avaliação</h3>
+                        <p class="stat-value">4.8</p>
+                        <p class="stat-description">De 5.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio Card -->
+            <div class="profile-card">
+                <div class="card-header">
+                    <h2>Sobre</h2>
+                    <button class="edit-bio-btn">✏️ Editar</button>
+                </div>
+                <div class="bio-content">
+                    <textarea id="bio" rows="4" disabled>Desenvolvedor apaixonado por tecnologia e inovação. Especializado em criar soluções eficientes e escaláveis. Sempre em busca de novos desafios e aprendizados.</textarea>
+                </div>
+                <div class="bio-actions" style="display: none;">
+                    <button class="btn-cancel-bio">Cancelar</button>
+                    <button class="btn-save-bio">Salvar</button>
+                </div>
+            </div>
+
+            <!-- Skills Card -->
+            <div class="profile-card">
+                <div class="card-header">
+                    <h2>Habilidades</h2>
+                </div>
+                <div class="skills-container">
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">SQL</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

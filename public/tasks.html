@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas - Dashboard</title>
+    <link rel="stylesheet" href="../src/css/dashboard.css">
+    <link rel="stylesheet" href="../src/css/tasks.css">
+    <link rel="stylesheet" href="../src/css/dark-theme.css" id="dark-theme-css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem("theme-select") || "light";
+            if (savedTheme === "dark" || (savedTheme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                document.body.classList.add("dark-theme");
+            }
+        })();
+    </script>
+    <script src="../src/js/dashboard.js" defer></script>
+    <script src="../src/js/tasks.js" defer></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="../src/images/logo.png" alt="Logo" class="logo-img">
+            <h2></h2>
+        </div>
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item">
+                <span class="icon">📊</span>
+                <span>Início</span>
+            </a>
+            <a href="profile.html" class="menu-item">
+                <span class="icon">👤</span>
+                <span>Perfil</span>
+            </a>
+            <a href="tasks.html" class="menu-item active">
+                <span class="icon">📋</span>
+                <span>Tarefas</span>
+            </a>
+            <a href="settings.html" class="menu-item">
+                <span class="icon">⚙️</span>
+                <span>Configurações</span>
+            </a>
+            <a href="#" class="menu-item logout">
+                <span class="icon">🚪</span>
+                <span>Sair</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1>Minhas Tarefas</h1>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span id="total-tasks">0</span>
+                    <p>Total</p>
+                </div>
+                <div class="stat-badge completed">
+                    <span id="completed-tasks">0</span>
+                    <p>Concluídas</p>
+                </div>
+                <div class="stat-badge pending">
+                    <span id="pending-tasks">0</span>
+                    <p>Pendentes</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Add Task Section -->
+        <div class="add-task-container">
+            <div class="add-task-card">
+                <input 
+                    type="text" 
+                    id="task-input" 
+                    placeholder="Adicionar nova tarefa..."
+                    class="task-input"
+                >
+                <select id="task-priority" class="task-priority">
+                    <option value="baixa">Baixa</option>
+                    <option value="media" selected>Média</option>
+                    <option value="alta">Alta</option>
+                </select>
+                <button id="add-task-btn" class="add-task-btn">
+                    <span>➕</span>
+                    Adicionar
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="todas">
+                Todas (<span id="count-all">0</span>)
+            </button>
+            <button class="filter-tab" data-filter="pendentes">
+                Pendentes (<span id="count-pending">0</span>)
+            </button>
+            <button class="filter-tab" data-filter="concluidas">
+                Concluídas (<span id="count-completed">0</span>)
+            </button>
+            <button class="filter-tab" data-filter="alta">
+                Alta Prioridade (<span id="count-high">0</span>)
+            </button>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-container">
+            <div id="tasks-list" class="tasks-list">
+                <!-- Tasks will be inserted here by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>Nenhuma tarefa ainda</h3>
+                <p>Adicione sua primeira tarefa acima!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
